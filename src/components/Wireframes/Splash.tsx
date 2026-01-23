@@ -38,7 +38,7 @@ export const Splash: React.FC<SplashProps> = ({ onLaunch }) => {
     };
 
     return (
-        <div className="flex flex-col items-center justify-center h-screen bg-black text-white font-mono p-4">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white font-mono p-4">
             <div className="mb-10 text-center">
                 <h1 className="text-6xl font-black italic tracking-tighter mb-4">Up There</h1>
                 <p className="text-gray-400">YOUR REAL-TIME SPACE & SKY DASHBOARD</p>
