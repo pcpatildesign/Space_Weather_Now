@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-01-27 - Final UI Half Reskinned
+
+### 🚀 Milestone: Home Screens Reskinned
+Successfully reskinned Home Screen 2 (Space) and Home Screen 3 (Earth) with the final UI design assets.
+
+### Changes
+- **Home Screen 2 (Live Space)**:
+  - New `SolarCard` with "Solar Class" and "Activity %" overlay.
+  - New `AuroraCard` with "Aurora Probability" overlay.
+  - Full-screen starfield background.
+  - Removed wireframe headers.
+
+- **Home Screen 3 (Live Earth)**:
+  - New `SunCard` with "Max Temp" in Fahrenheit.
+  - New `MoonCard` with "Min Temp" in Fahrenheit.
+  - Center alignment refinement for Sun Card text.
+  - Consistent space theme layout.
+
+- **Assets**: Added `solar_card.png`, `aurora_card.png`, `sun_card.png`, `moon_card.png`, `bg.png`.
+
 ## [1.0.0] - 2026-01-22 - Fully Functional Wireframe
 
 ### 🎉 Milestone: Complete Functional Wireframe Release

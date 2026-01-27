@@ -1,19 +1,19 @@
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { fetchSolarWindData, fetchKpIndex, fetchCMEData, fetchSolarFlareData, calculateFlareClass, calculateAuroraChance, fetchSolarWindSeries, getKpStatus, getAuroraVisibility } from './api/spaceWeather';
 import { fetchEarthWeather } from './api/earthWeather';
 import { fetchNextMeteorShower, fetchNextEclipse, fetchUpcomingMeteorShowers, fetchUpcomingEclipses } from './api/forecast';
 import type { NormalizedRecord, EventRecord } from './types';
 import { SolarCard } from './components/Wireframes/SolarCard';
 import { AuroraCard } from './components/Wireframes/AuroraCard';
-import { EarthWeatherCard } from './components/Wireframes/EarthWeatherCard';
+// import { EarthWeatherCard } from './components/Wireframes/EarthWeatherCard';
 import { MeteorCard } from './components/Wireframes/MeteorCard';
 import { MeteorDetail } from './components/Wireframes/MeteorDetail';
 import { EclipseCard } from './components/Wireframes/EclipseCard';
 import { EclipseDetail } from './components/Wireframes/EclipseDetail';
 import { SolarDetail } from './components/Wireframes/SolarDetail';
 import { AuroraDetail } from './components/Wireframes/AuroraDetail';
-import { SunDetail } from './components/Wireframes/SunDetail';
+// import { SunDetail } from './components/Wireframes/SunDetail';
 import { SunCard } from './components/Wireframes/SunCard';
 import { MoonCard } from './components/Wireframes/MoonCard';
 import { EarthSunDetail } from './components/Wireframes/EarthSunDetail';
@@ -26,26 +26,26 @@ const getValue = (records: NormalizedRecord[], variable: string): number | null 
   return record ? Number(record.value) : null;
 };
 
-// Helper to extract string value
-const getStringValue = (records: NormalizedRecord[], variable: string): string | null => {
-  const record = records.find(r => r.variable === variable);
-  return record ? String(record.value) : null;
-};
+// Helper to extract string value (unused, keeping for potential future use)
+// const getStringValue = (records: NormalizedRecord[], variable: string): string | null => {
+//   const record = records.find(r => r.variable === variable);
+//   return record ? String(record.value) : null;
+// };
 
-// Helper for forecast
-const getForecast = (records: NormalizedRecord[]) => {
-  // Group by timestamp
-  const days: Record<string, any> = {};
-  records.forEach(r => {
-    if (r.variable.startsWith('forecast_')) {
-      if (!days[r.timestamp_utc]) days[r.timestamp_utc] = { date: r.timestamp_utc };
-      if (r.variable === 'forecast_temp_max_C') days[r.timestamp_utc].maxTempC = Number(r.value);
-      if (r.variable === 'forecast_temp_min_C') days[r.timestamp_utc].minTempC = Number(r.value);
-      if (r.variable === 'forecast_weather_code') days[r.timestamp_utc].weatherCode = Number(r.value);
-    }
-  });
-  return Object.values(days).sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime());
-};
+// Helper for forecast (unused, keeping for potential future use)
+// const getForecast = (records: NormalizedRecord[]) => {
+//   // Group by timestamp
+//   const days: Record<string, any> = {};
+//   records.forEach(r => {
+//     if (r.variable.startsWith('forecast_')) {
+//       if (!days[r.timestamp_utc]) days[r.timestamp_utc] = { date: r.timestamp_utc };
+//       if (r.variable === 'forecast_temp_max_C') days[r.timestamp_utc].maxTempC = Number(r.value);
+//       if (r.variable === 'forecast_temp_min_C') days[r.timestamp_utc].minTempC = Number(r.value);
+//       if (r.variable === 'forecast_weather_code') days[r.timestamp_utc].weatherCode = Number(r.value);
+//     }
+//   });
+//   return Object.values(days).sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime());
+// };
 
 function App() {
   const [appState, setAppState] = useState<'SPLASH' | 'LOADING' | 'READY' | 'ERROR'>('SPLASH');
@@ -55,7 +55,7 @@ function App() {
   const [view, setView] = useState<'home1' | 'home2' | 'home3' | 'meteor_detail' | 'eclipse_detail' | 'solar_detail' | 'aurora_detail' | 'sun_detail' | 'earth_sun_detail' | 'earth_moon_detail'>('home1');
 
   // Data State
-  const [solarRecords, setSolarRecords] = useState<NormalizedRecord[]>([]);
+  const [_solarRecords, setSolarRecords] = useState<NormalizedRecord[]>([]);
   const [kpRecord, setKpRecord] = useState<NormalizedRecord | null>(null);
   const [cmeRecord, setCmeRecord] = useState<EventRecord | null>(null);
   const [solarWindSeries, setSolarWindSeries] = useState<{ time: string, speed: number }[]>([]);
@@ -181,14 +181,14 @@ function App() {
   }
 
   // Extract Values
-  const bz = getValue(solarRecords, 'bz_nT');
-  const speed = getValue(solarRecords, 'sw_speed_kms');
-  const density = getValue(solarRecords, 'sw_density_pcc');
+  // const bz = getValue(solarRecords, 'bz_nT');
+  // const speed = getValue(solarRecords, 'sw_speed_kms');
+  // const density = getValue(solarRecords, 'sw_density_pcc');
   const kp = kpRecord ? Number(kpRecord.value) : 0;
 
-  const temp = getValue(weatherRecords, 'temp_C');
-  const precip = getValue(weatherRecords, 'precip_mm');
-  const wind = getValue(weatherRecords, 'wind_ms');
+  // const temp = getValue(weatherRecords, 'temp_C');
+  // const precip = getValue(weatherRecords, 'precip_mm');
+  // const wind = getValue(weatherRecords, 'wind_ms');
 
   return (
     <div className="min-h-screen bg-black flex justify-center items-center">
@@ -348,19 +348,19 @@ function App() {
             <>
               <button
                 onClick={() => setView('home1')}
-                className={`font-bold ${view === 'home1' ? 'underline' : ''}`}
+                className="font-bold"
               >
                 FORECAST
               </button>
               <button
                 onClick={() => setView('home2')}
-                className={`font-bold ${view === 'home2' ? 'underline' : ''}`}
+                className="font-bold"
               >
                 SPACE
               </button>
               <button
                 onClick={() => setView('home3')}
-                className={`font-bold ${view === 'home3' ? 'underline' : ''}`}
+                className="font-bold"
               >
                 EARTH
               </button>

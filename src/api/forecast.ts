@@ -28,7 +28,6 @@ export const fetchNextMeteorShower = async (): Promise<EventRecord | null> => {
     // Simulate API delay
     await new Promise(r => setTimeout(r, 100));
 
-    const now = new Date();
     const showers = await fetchUpcomingMeteorShowers(); // Re-use the list logic
     return showers.length > 0 ? showers[0] : null;
 };

@@ -199,21 +199,21 @@ export const calculateAuroraChance = (kp: number, lat: number): number => {
     // Lat is geographic, but geomagnetic is better. Assuming geo roughly for MVP.
     const absLat = Math.abs(lat);
 
-    // Base probability based on latitude
-    let baseChance = 0;
-    if (absLat > 65) baseChance = 40;
-    else if (absLat > 50) baseChance = 10;
-    else baseChance = 0;
+    // Base probability based on latitude (kept for reference)
+    // let baseChance = 0;
+    // if (absLat > 65) baseChance = 40;
+    // else if (absLat > 50) baseChance = 10;
+    // else baseChance = 0;
 
-    // Multiplier based on Kp
+    // Multiplier based on Kp (kept for reference)
     // Kp 0-3: Low
     // Kp 4-5: Moderate
     // Kp 6+: High
 
-    let kpFactor = 1;
-    if (kp >= 8) kpFactor = 5; // Global huge event
-    else if (kp >= 6) kpFactor = 3; // Storm
-    else if (kp >= 4) kpFactor = 1.5; // Active
+    // let kpFactor = 1;
+    // if (kp >= 8) kpFactor = 5; // Global huge event
+    // else if (kp >= 6) kpFactor = 3; // Storm
+    // else if (kp >= 4) kpFactor = 1.5; // Active
 
     // Dynamic adjustment
     // If you are at 52N (London) and Kp is 7, chance is high.
