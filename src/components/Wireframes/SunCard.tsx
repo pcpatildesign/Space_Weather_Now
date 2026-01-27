@@ -6,19 +6,33 @@ interface SunCardProps {
 
 export const SunCard: React.FC<SunCardProps> = ({ maxTempC }) => {
     // Convert C to F
-    const tempF = maxTempC !== null ? (maxTempC * 9 / 5) + 32 : null;
-    const displayTemp = tempF !== null ? Math.round(tempF) : '--';
+    const maxTempF = maxTempC !== null ? Math.round((maxTempC * 9 / 5) + 32) : '--';
 
     return (
-        <div className="border-2 border-black p-4 mb-4 font-mono bg-white text-black">
-            <div className="flex justify-between items-start mb-6">
-                <h3 className="text-xl font-black italic tracking-tighter">SUN</h3>
-                <div className="bg-black text-white px-2 py-1 text-xs font-bold">LIVE</div>
-            </div>
+        <div
+            className="relative w-full mb-4 rounded-2xl overflow-hidden"
+            style={{
+                boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.1)',
+            }}
+        >
+            <img
+                src="/sun_card.png"
+                alt="Sun Activity"
+                className="w-full h-auto block"
+            />
 
-            <div className="flex flex-col items-center justify-center py-6">
-                <div className="text-6xl font-bold mb-2">{displayTemp}°F</div>
-                <div className="text-sm font-bold uppercase">Maximum temp for today</div>
+            {/* Data Text - Bottom Right */}
+            <div
+                className="absolute flex flex-col items-center justify-center text-center"
+                style={{
+                    bottom: '5%', // Adjusted to center in the box
+                    right: '6%',  // Tuned to match design
+                    width: '32%', // Approximate width of the rounded box in design
+                    height: '24%', // Approximate height
+                }}
+            >
+                <div className="text-white text-3xl font-bold font-body leading-none mb-1">{maxTempF}°F</div>
+                <div className="text-white/90 text-xs font-body font-normal">Max</div>
             </div>
         </div>
     );

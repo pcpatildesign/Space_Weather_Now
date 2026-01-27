@@ -27,10 +27,6 @@ export const Splash: React.FC<SplashProps> = ({ onLaunch }) => {
             (err) => {
                 console.error("Geo error:", err);
                 // If denied or error, proceed with null (App determines fallback)
-                // We could show an error, but "Up There" implies proceed anyway usually
-                // But let's verify if we should block or fallback. 
-                // User said "get current location... and render data accordingly".
-                // Detailed error handling might be nice but fallback is safer for MVP.
                 onLaunch(null);
             },
             { timeout: 10000, maximumAge: 60000 }
@@ -38,28 +34,53 @@ export const Splash: React.FC<SplashProps> = ({ onLaunch }) => {
     };
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white font-mono p-4">
-            <div className="mb-10 text-center">
-                <h1 className="text-6xl font-black italic tracking-tighter mb-4">Up There</h1>
-                <p className="text-gray-400">YOUR REAL-TIME SPACE & SKY DASHBOARD</p>
+        <div className="relative flex flex-col items-center min-h-screen bg-black text-white overflow-hidden">
+            {/* Stars Background */}
+            <div
+                className="absolute inset-0 bg-repeat"
+                style={{
+                    backgroundImage: 'url(/bg.png)',
+                    backgroundSize: '300px auto'
+                }}
+            />
+
+            {/* Content Container */}
+            <div className="relative z-10 flex flex-col items-center w-full pt-36 px-4">
+                {/* Logo Image */}
+                <div className="text-center mb-3">
+                    <img
+                        src="/logo.png"
+                        alt="what's up.there*"
+                        className="w-[300px] h-auto"
+                    />
+                </div>
+
+                {/* Button */}
+                {loading ? (
+                    <div className="flex flex-col items-center animate-pulse mt-3">
+                        <span className="text-base text-white">Acquiring location...</span>
+                        <span className="text-xs text-gray-400 mt-2">Please wait...</span>
+                    </div>
+                ) : (
+                    <button
+                        onClick={handleLaunch}
+                        className="mt-3 px-12 py-4 bg-transparent text-white text-base font-medium rounded-full border-2 border-white/90 hover:bg-white/10 transition-all min-h-[48px] min-w-[180px]"
+                    >
+                        Let's Launch
+                    </button>
+                )}
+
+                {error && <div className="mt-4 text-red-500 text-sm">{error}</div>}
             </div>
 
-            {loading ? (
-                <div className="flex flex-col items-center animate-pulse">
-                    <span className="text-xl">ACQUIRING TARGET...</span>
-                    <span className="text-xs text-gray-500 mt-2">Checking sensors...</span>
-                </div>
-            ) : (
-                <button
-                    onClick={handleLaunch}
-                    className="group relative px-8 py-4 bg-white text-black font-bold text-xl hover:bg-gray-200 transition-all border-2 border-transparent hover:border-white"
-                >
-                    LET'S LAUNCH
-                    <div className="absolute inset-0 border-2 border-white translate-x-2 translate-y-2 -z-10 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform" />
-                </button>
-            )}
-
-            {error && <div className="mt-4 text-red-500 text-sm">{error}</div>}
+            {/* Earth Image - positioned higher */}
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full flex justify-center pointer-events-none">
+                <img
+                    src="/earthpng.png"
+                    alt="Earth"
+                    className="w-[520px] max-w-none translate-y-[5%]"
+                />
+            </div>
         </div>
     );
 };

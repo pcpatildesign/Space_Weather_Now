@@ -6,19 +6,33 @@ interface MoonCardProps {
 
 export const MoonCard: React.FC<MoonCardProps> = ({ minTempC }) => {
     // Convert C to F
-    const tempF = minTempC !== null ? (minTempC * 9 / 5) + 32 : null;
-    const displayTemp = tempF !== null ? Math.round(tempF) : '--';
+    const minTempF = minTempC !== null ? Math.round((minTempC * 9 / 5) + 32) : '--';
 
     return (
-        <div className="border-2 border-black p-4 mb-4 font-mono bg-black text-white">
-            <div className="flex justify-between items-start mb-6">
-                <h3 className="text-xl font-black italic tracking-tighter">MOON</h3>
-                <div className="bg-white text-black px-2 py-1 text-xs font-bold">LIVE</div>
-            </div>
+        <div
+            className="relative w-full mb-4 rounded-2xl overflow-hidden"
+            style={{
+                boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.1)',
+            }}
+        >
+            <img
+                src="/moon_card.png"
+                alt="Moon Activity"
+                className="w-full h-auto block"
+            />
 
-            <div className="flex flex-col items-center justify-center py-6">
-                <div className="text-6xl font-bold mb-2">{displayTemp}°F</div>
-                <div className="text-sm font-bold uppercase">Minimum temp for today</div>
+            {/* Data Text - Upper Left */}
+            <div
+                className="absolute flex flex-col items-center justify-center text-center"
+                style={{
+                    top: '8%',   // Tuned to match design
+                    left: '6%',  // Tuned to match design
+                    width: '32%', // Approximate width
+                    height: '24%', // Approximate height
+                }}
+            >
+                <div className="text-white text-3xl font-bold font-body leading-none mb-1">{minTempF}°F</div>
+                <div className="text-white/90 text-xs font-body font-normal">Min</div>
             </div>
         </div>
     );

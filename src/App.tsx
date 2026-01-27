@@ -137,11 +137,27 @@ function App() {
 
   if (appState === 'LOADING') {
     return (
-      <div className="min-h-screen bg-gray-200 flex justify-center items-center">
-        <div className="w-full max-w-[440px] h-screen max-h-[956px] flex items-center justify-center bg-white text-black font-mono">
-          <div className="flex flex-col items-center">
-            <div className="animate-bounce text-2xl font-bold mb-2">INITIALIZING...</div>
-            <div className="text-sm text-gray-500">{userLocation ? `LOCKED: ${userLocation.lat.toFixed(2)}, ${userLocation.lon.toFixed(2)} ` : 'TARGETING DEFAULT OBSERVATORY'}</div>
+      <div className="min-h-screen bg-black flex justify-center items-center">
+        <div
+          className="w-full max-w-[440px] h-screen max-h-[956px] flex items-center justify-center text-white font-body"
+          style={{
+            backgroundImage: 'url(/bg.png)',
+            backgroundSize: '250px auto',
+            backgroundRepeat: 'repeat'
+          }}
+        >
+          <div className="flex flex-col items-center text-center px-8">
+            <div className="text-4xl font-bold mb-4 animate-pulse tracking-wide">INITIALIZING</div>
+            <div className="flex gap-1 mb-6">
+              <span className="w-2 h-2 bg-white rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
+              <span className="w-2 h-2 bg-white rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
+              <span className="w-2 h-2 bg-white rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+            </div>
+            <div className="text-lg text-white/70">
+              {userLocation
+                ? `LOCKED: ${userLocation.lat.toFixed(2)}, ${userLocation.lon.toFixed(2)}`
+                : 'TARGETING DEFAULT OBSERVATORY'}
+            </div>
           </div>
         </div>
       </div>
@@ -175,35 +191,39 @@ function App() {
   const wind = getValue(weatherRecords, 'wind_ms');
 
   return (
-    <div className="min-h-screen bg-gray-200 flex justify-center items-center">
-      <div className="w-full max-w-[440px] h-screen max-h-[956px] bg-white text-black font-mono flex flex-col overflow-hidden">
-        {/* Header */}
-        <header className="p-4 border-b-2 border-black flex justify-between items-center bg-gray-100 flex-shrink-0">
-          <h1 className="font-bold tracking-tighter text-lg">UP THERE</h1>
-          <div className="text-right">
-            <div className="text-xs">{new Date().toLocaleTimeString()} UTC</div>
-            {userLocation && <div className="text-[10px] text-gray-500">LAT: {userLocation.lat.toFixed(1)}</div>}
-          </div>
-        </header>
+    <div className="min-h-screen bg-black flex justify-center items-center">
+      <div className={`w-full max-w-[440px] h-screen max-h-[956px] font-mono flex flex-col overflow-hidden ${(view === 'home1' || view === 'home2' || view === 'home3') ? 'bg-black text-white' : 'bg-white text-black'}`}>
+        {/* Header - hidden for home1 */}
+        {view !== 'home1' && view !== 'home2' && view !== 'home3' && (
+          <header className="p-4 border-b-2 border-black flex justify-between items-center bg-gray-100 flex-shrink-0">
+            <h1 className="font-bold tracking-tighter text-lg">UP THERE</h1>
+            <div className="text-right">
+              <div className="text-xs">{new Date().toLocaleTimeString()} UTC</div>
+              {userLocation && <div className="text-[10px] text-gray-500">LAT: {userLocation.lat.toFixed(1)}</div>}
+            </div>
+          </header>
+        )}
 
         {/* Main Content Area */}
-        <main className="p-4 flex-1 overflow-y-auto">
+        <main className={`flex-1 overflow-y-auto ${view === 'home1' ? 'p-0' : 'p-4'}`}>
 
           {view === 'home1' && (
-            <div className="animate-fade-in">
-              <h2 className="text-2xl font-bold mb-4">FORECAST</h2>
-
-              {/* Updated Forecast UI */}
-              <div onClick={() => setView('meteor_detail')} className="cursor-pointer transition-transform active:scale-95">
+            <div
+              className="animate-fade-in h-full flex flex-col justify-end px-4 pb-4"
+              style={{
+                backgroundImage: 'url(/bg.png)',
+                backgroundSize: '250px auto',
+                backgroundRepeat: 'repeat'
+              }}
+            >
+              {/* Updated Forecast UI - pushed to bottom */}
+              <div onClick={() => setView('meteor_detail')} className="cursor-pointer transition-transform active:scale-[0.98]">
                 <MeteorCard event={meteorRecord} />
               </div>
 
-              <div onClick={() => setView('eclipse_detail')} className="cursor-pointer transition-transform active:scale-95">
+              <div onClick={() => setView('eclipse_detail')} className="cursor-pointer transition-transform active:scale-[0.98]">
                 <EclipseCard event={eclipseRecord} />
               </div>
-
-              {/* KEEP CME AS BACKUP/EXTRA */}
-              {/* CME Alert Removed by Request */}
             </div>
           )}
 
@@ -224,18 +244,23 @@ function App() {
           )}
 
           {view === 'home2' && (
-            <div className="animate-fade-in space-y-4">
-              <h2 className="text-2xl font-bold mb-4">LIVE SPACE</h2>
-
-              {/* Updated Live Space UI */}
-              <div onClick={() => setView('solar_detail')} className="cursor-pointer transition-transform active:scale-95">
+            <div
+              className="animate-fade-in h-full flex flex-col justify-end px-4 pb-4"
+              style={{
+                backgroundImage: 'url(/bg.png)',
+                backgroundSize: '250px auto',
+                backgroundRepeat: 'repeat'
+              }}
+            >
+              {/* Live Space UI - Solar & Aurora */}
+              <div onClick={() => setView('solar_detail')} className="cursor-pointer transition-transform active:scale-[0.98]">
                 <SolarCard
                   classLabel={solarFlare?.class || '--'}
                   percentage={solarFlare?.percentage || 0}
                 />
               </div>
 
-              <div onClick={() => setView('aurora_detail')} className="cursor-pointer transition-transform active:scale-95">
+              <div onClick={() => setView('aurora_detail')} className="cursor-pointer transition-transform active:scale-[0.98]">
                 <AuroraCard chance={auroraChance} />
               </div>
             </div>
@@ -263,16 +288,20 @@ function App() {
           )}
 
           {view === 'home3' && (
-            <div className="animate-fade-in">
-              <h2 className="text-2xl font-bold mb-4">LIVE EARTH</h2>
-
-              {/* Reverted to non-clickable cards for stability */}
-              {/* Made Sun Card clickable for detail view */}
-              <div onClick={() => setView('earth_sun_detail')} className="cursor-pointer transition-transform active:scale-95">
+            <div
+              className="animate-fade-in h-full flex flex-col justify-end px-4 pb-4"
+              style={{
+                backgroundImage: 'url(/bg.png)',
+                backgroundSize: '250px auto',
+                backgroundRepeat: 'repeat'
+              }}
+            >
+              {/* Live Earth UI - Sun & Moon */}
+              <div onClick={() => setView('earth_sun_detail')} className="cursor-pointer transition-transform active:scale-[0.98]">
                 <SunCard maxTempC={getValue(weatherRecords, 'temp_max_C')} />
               </div>
 
-              <div onClick={() => setView('earth_moon_detail')} className="cursor-pointer transition-transform active:scale-95">
+              <div onClick={() => setView('earth_moon_detail')} className="cursor-pointer transition-transform active:scale-[0.98]">
                 <MoonCard minTempC={getValue(weatherRecords, 'temp_min_C')} />
               </div>
             </div>
@@ -295,25 +324,48 @@ function App() {
         </main>
 
         {/* Bottom Nav */}
-        <nav className="bg-white border-t-2 border-black flex justify-around p-4 flex-shrink-0">
-          <button
-            onClick={() => setView('home1')}
-            className={`font-bold ${view === 'home1' ? 'underline' : ''}`}
-          >
-            FORECAST
-          </button>
-          <button
-            onClick={() => setView('home2')}
-            className={`font-bold ${view === 'home2' ? 'underline' : ''}`}
-          >
-            SPACE
-          </button>
-          <button
-            onClick={() => setView('home3')}
-            className={`font-bold ${view === 'home3' ? 'underline' : ''}`}
-          >
-            EARTH
-          </button>
+        <nav className={`flex justify-around p-4 flex-shrink-0 ${(view === 'home1' || view === 'home2' || view === 'home3') ? 'bg-black' : 'bg-white border-t-2 border-black'}`}>
+          {/* Use dots navigation for home views */}
+          {(view === 'home1' || view === 'home2' || view === 'home3') ? (
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setView('home1')}
+                className={`w-2.5 h-2.5 rounded-full transition-all ${view === 'home1' ? 'bg-white' : 'bg-gray-600'}`}
+                aria-label="Forecast"
+              />
+              <button
+                onClick={() => setView('home2')}
+                className={`w-2.5 h-2.5 rounded-full transition-all ${view === 'home2' ? 'bg-white' : 'bg-gray-600'}`}
+                aria-label="Space"
+              />
+              <button
+                onClick={() => setView('home3')}
+                className={`w-2.5 h-2.5 rounded-full transition-all ${view === 'home3' ? 'bg-white' : 'bg-gray-600'}`}
+                aria-label="Earth"
+              />
+            </div>
+          ) : (
+            <>
+              <button
+                onClick={() => setView('home1')}
+                className={`font-bold ${view === 'home1' ? 'underline' : ''}`}
+              >
+                FORECAST
+              </button>
+              <button
+                onClick={() => setView('home2')}
+                className={`font-bold ${view === 'home2' ? 'underline' : ''}`}
+              >
+                SPACE
+              </button>
+              <button
+                onClick={() => setView('home3')}
+                className={`font-bold ${view === 'home3' ? 'underline' : ''}`}
+              >
+                EARTH
+              </button>
+            </>
+          )}
         </nav>
       </div>
     </div>

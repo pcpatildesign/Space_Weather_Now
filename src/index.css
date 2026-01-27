@@ -1,1 +1,14 @@
+/* Typography from Style Guide */
+/* Logo: DotGothic16 (Google Fonts) - pixel font for logo */
+/* Body: SF Pro Display (Apple system font) */
+/* Heading: CCRegeneration (commercial, fallback to SF Pro Display) */
+
+/* Import multiple pixel fonts to test which matches best */
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Silkscreen:wght@400;700&family=Press+Start+2P&display=swap');
+
 @import "tailwindcss";
+
+body {
+    background-color: #000;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}

@@ -9,23 +9,39 @@ export const EclipseCard: React.FC<EclipseCardProps> = ({ event }) => {
     if (!event) return null;
 
     const date = new Date(event.start_utc);
-    const dateString = date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    const month = date.toLocaleDateString('en-US', { month: 'short' });
+    const day = date.getDate();
+
+    // Get location: prefer first city from city_list, fallback to visibility_band
+    const location = event.meta?.city_list?.[0] || event.meta?.visibility_band || 'Global';
 
     return (
-        <div className="border-2 border-black p-4 mb-4 font-mono uppercase bg-black text-white">
-            <div className="flex justify-between items-start mb-4">
-                <h3 className="text-xl font-black italic tracking-tighter text-white">ECLIPSE</h3>
-                <div className="bg-white text-black px-2 py-1 text-xs font-bold">NEXT EVENT</div>
-            </div>
+        <div
+            className="relative w-full mb-2 rounded-2xl overflow-hidden"
+            style={{
+                boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.8)',
+            }}
+        >
+            {/* Card Background Image */}
+            <img
+                src="/eclipse_card.png"
+                alt="Eclipse"
+                className="w-full h-auto block"
+            />
 
-            <div className="mb-6">
-                <div className="text-3xl font-bold leading-none mb-2">{event.name}</div>
-                <div className="text-sm font-bold border-b border-white pb-2 inline-block">DATE: {dateString}</div>
-            </div>
-
-            <div>
-                <div className="font-bold mb-1 text-xs">VISIBILITY REGION</div>
-                <div className="text-lg leading-tight border-l-4 border-white pl-3">{event.meta?.visibility_band}</div>
+            {/* Data Text - centered in the card's built-in gray rectangle */}
+            <div
+                className="absolute flex flex-col items-center justify-center text-center"
+                style={{
+                    bottom: '3%',
+                    right: '8%',
+                    width: '26%',
+                    height: '42%',
+                }}
+            >
+                <div className="text-white/90 text-sm font-body">{month}</div>
+                <div className="text-white text-4xl font-bold font-body leading-none my-1">{day}</div>
+                <div className="text-white/90 text-xs font-body truncate w-full px-1">{location}</div>
             </div>
         </div>
     );
